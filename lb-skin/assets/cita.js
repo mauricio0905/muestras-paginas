@@ -30,3 +30,9 @@
     window.open('https://wa.me/' + TEL + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   }, true);
 })();
+
+/* el panel del asistente se mueve al final de la página: dentro de la sección quedaba debajo de las secciones siguientes */
+(function () {
+  var panel = document.getElementById('bot-panel');
+  if (panel) document.body.appendChild(panel);
+})();

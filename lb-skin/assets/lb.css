@@ -41,7 +41,7 @@
 
 /* asistente: se abre desde la sección de preguntas; el panel aparece abajo a la derecha */
 .bot { position: relative; z-index: 30; font-family: var(--font-text); margin-top: var(--s-5); }
-.bot__panel { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: min(370px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 150px));
+.bot__panel { position: fixed; right: 24px; bottom: 24px; z-index: 1000; font-family: var(--font-text); width: min(370px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 150px));
   display: flex; flex-direction: column; background: var(--p-bg); color: var(--p-ink); border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent);
   border-radius: 14px; box-shadow: 0 28px 64px -24px #1f303877; overflow: hidden; transform-origin: bottom right; animation: bot-in 200ms cubic-bezier(.2,.8,.2,1); }
 .bot__panel[hidden] { display: none; }
