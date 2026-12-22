@@ -104,7 +104,7 @@
 @media (max-width: 639px) { #cita { --hm: 2; } }
 @media (min-width: 1280px) { #primera-consulta { --h: 1; } }
 /* la reseña principal grande, para que la sección se lea como cita y no quede hueca */
-#opiniones .quote blockquote { font-size: clamp(26px, 1.4vw + 18px, 40px); line-height: 1.22; }
+#opiniones .quote blockquote { font-size: clamp(26px, 1.4vw + 18px, 40px); line-height: 1.3; }
 @media (min-width: 1024px) { #opiniones .grid.fill { align-content: center; } }
 /* celular: la calificación en una fila (ícono, número y línea) para que no quede un hueco a su lado */
 @media (max-width: 767px) {
