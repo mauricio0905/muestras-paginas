@@ -1,0 +1,20 @@
+{
+ "history": [
+  {
+   "at": "2026-12-23T00:40:05.744Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "dentines/index.html is a tasteskill page with no build armed: told how to arm it",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-23T00:40:07.804Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  }
+ ]
+}
