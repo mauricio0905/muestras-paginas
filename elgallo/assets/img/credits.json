@@ -1,0 +1,94 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f116757706.webp",
+   "files": [
+    "photo-f116757706-500.webp",
+    "photo-f116757706-960.webp",
+    "photo-f116757706.webp"
+   ],
+   "id": "f116757706",
+   "alt": "Close-up of a veterinarian examining a maltese dog with a stethoscope. (51687314898)",
+   "by": "Nenad Stojkovic",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f199649563-960.webp",
+   "files": [
+    "photo-f199649563-500.webp",
+    "photo-f199649563-960.webp"
+   ],
+   "id": "f199649563",
+   "alt": "Dog on a veterinary floor scale in Newark, New Jersey",
+   "by": "Veterinarian Pet Alliance",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dog_on_a_veterinary_floor_scale_in_Newark,_New_Jersey.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f199649588.webp",
+   "files": [
+    "photo-f199649588-500.webp",
+    "photo-f199649588-960.webp",
+    "photo-f199649588.webp"
+   ],
+   "id": "f199649588",
+   "alt": "Small dog watching a hand-held treat at a veterinary clinic in Newark, New Jersey",
+   "by": "Veterinarian Pet Alliance",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Small_dog_watching_a_hand-held_treat_at_a_veterinary_clinic_in_Newark,_New_Jersey.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f107614837.webp",
+   "files": [
+    "photo-f107614837-500.webp",
+    "photo-f107614837-960.webp",
+    "photo-f107614837.webp"
+   ],
+   "id": "f107614837",
+   "alt": "Dog at zia veterinary and pets clinic",
+   "by": "Tauseefiqbal864",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dog_at_zia_veterinary_and_pets_clinic.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f39234058.webp",
+   "files": [
+    "photo-f39234058-500.webp",
+    "photo-f39234058-960.webp",
+    "photo-f39234058.webp"
+   ],
+   "id": "f39234058",
+   "alt": "Lackland AFB Veterinary Clinic 140324-F-II211-269",
+   "by": "Airman 1st Class Krystal Ardrey",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lackland_AFB_Veterinary_Clinic_140324-F-II211-269.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f25524823.webp",
+   "files": [
+    "photo-f25524823-500.webp",
+    "photo-f25524823-960.webp",
+    "photo-f25524823.webp"
+   ],
+   "id": "f25524823",
+   "alt": "U.S. Army Capt. Brooke Henderson, left, a veterinarian with the 993rd Medical Detachment, U.S. Army Reserve, examines a Maltese mix puppy while Sgt. Andrew King, with the 949th Medical Detachment, holds the dog 120418-F-ZH346-001",
+   "by": "Maj Guy Hayes",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_Capt._Brooke_Henderson,_left,_a_veterinarian_with_the_993rd_Medical_Detachment,_U.S._Army_Reserve,_examines_a_Maltese_mix_puppy_while_Sgt._Andrew_King,_with_the_949th_Medical_Detachment,_holds_the_dog_120418-F-ZH346-001.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

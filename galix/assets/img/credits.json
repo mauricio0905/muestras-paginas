@@ -1,0 +1,110 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f16098846.webp",
+   "files": [
+    "photo-f16098846-500.webp",
+    "photo-f16098846-960.webp",
+    "photo-f16098846.webp"
+   ],
+   "id": "f16098846",
+   "alt": "Spa interiors - 1",
+   "by": "Avilash behera",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spa_interiors_-_1.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f103696024.webp",
+   "files": [
+    "photo-f103696024-500.webp",
+    "photo-f103696024-960.webp",
+    "photo-f103696024.webp"
+   ],
+   "id": "f103696024",
+   "alt": "Spa Mood",
+   "by": "Kyakwera",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spa_Mood.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f103694697.webp",
+   "files": [
+    "photo-f103694697-500.webp",
+    "photo-f103694697-960.webp",
+    "photo-f103694697.webp"
+   ],
+   "id": "f103694697",
+   "alt": "Emotions spa and Lounge 2",
+   "by": "Kyakwera",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emotions_spa_and_Lounge_2.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f103696021.webp",
+   "files": [
+    "photo-f103696021-500.webp",
+    "photo-f103696021-960.webp",
+    "photo-f103696021.webp"
+   ],
+   "id": "f103696021",
+   "alt": "Spa Enticement",
+   "by": "Kyakwera",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spa_Enticement.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f17303233.webp",
+   "files": [
+    "photo-f17303233-500.webp",
+    "photo-f17303233-960.webp",
+    "photo-f17303233.webp"
+   ],
+   "id": "f17303233",
+   "alt": "Foundation (cosmetics)",
+   "by": "Jen",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Foundation_(cosmetics).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f32461661.webp",
+   "files": [
+    "photo-f32461661-500.webp",
+    "photo-f32461661-960.webp",
+    "photo-f32461661.webp"
+   ],
+   "id": "f32461661",
+   "alt": "Mud facial mask Nanciyaga02",
+   "by": "AlejandroLinaresGarcia",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mud_facial_mask_Nanciyaga02.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f1795664.webp",
+   "files": [
+    "photo-f1795664-500.webp",
+    "photo-f1795664-960.webp",
+    "photo-f1795664.webp"
+   ],
+   "id": "f1795664",
+   "alt": "Facial mask",
+   "by": "Sérgio (Savaman) Savarese",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Facial_mask.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

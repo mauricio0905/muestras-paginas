@@ -1,0 +1,65 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f55666535.webp",
+   "files": [
+    "photo-f55666535-500.webp",
+    "photo-f55666535-960.webp",
+    "photo-f55666535.webp"
+   ],
+   "id": "f55666535",
+   "alt": "Legal Contract & Signature - Warm Tones",
+   "by": "Blogtrepreneur",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f72565811.webp",
+   "files": [
+    "photo-f72565811-500.webp",
+    "photo-f72565811-960.webp",
+    "photo-f72565811.webp"
+   ],
+   "id": "f72565811",
+   "alt": "Litigation and Civil Trial Practice Law Books in Law School Library (29955442088)",
+   "by": "Tony Webster from Minneapolis, Minnesota, United States",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Litigation_and_Civil_Trial_Practice_Law_Books_in_Law_School_Library_(29955442088).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f71323490.webp",
+   "files": [
+    "photo-f71323490-500.webp",
+    "photo-f71323490-960.webp",
+    "photo-f71323490.webp"
+   ],
+   "id": "f71323490",
+   "alt": "Standard Federal Tax Reporter - Legal Research Books at Law Library (28889090627)",
+   "by": "Tony Webster from Minneapolis, Minnesota, United States",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Standard_Federal_Tax_Reporter_-_Legal_Research_Books_at_Law_Library_(28889090627).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f4912608.webp",
+   "files": [
+    "photo-f4912608-500.webp",
+    "photo-f4912608-960.webp",
+    "photo-f4912608.webp"
+   ],
+   "id": "f4912608",
+   "alt": "Wolf Law Library books",
+   "by": "Jrcla2",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Wolf_Law_Library_books.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

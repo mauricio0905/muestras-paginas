@@ -1,0 +1,149 @@
+/* base.css: lo común a las páginas de muestra (encima del kit Taste): asistente, formulario, celular */
+
+/* las secciones crecen con su contenido en cualquier navegador y alto de ventana */
+/* celular: la fila que llena la pantalla crece con lo que lleva (con base 0 se encogía y se encimaba con la sección siguiente) */
+@media (max-width: 639px) {
+  main > section > .wrap > .fill { flex: none !important; height: auto !important; }
+  .grid.fill > .frame--fill { flex: none !important; height: auto !important; aspect-ratio: 4 / 5; }
+}
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* celular: el nombre se acorta a "Dra. Barrón" para que el botón de agendar y el menú quepan en la barra */
+@media (max-width: 639px) { .nombre-largo { display: none; } }
+
+/* fotos fuera de la lista de servicios: alto fijo en escritorio, proporción propia en celular */
+
+
+
+.stat-aside { padding-top: var(--s-2); }
+@media (max-width: 767px) { .stat-aside { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); } }
+
+/* reseñas cortas bajo la cita principal */
+.quotes-small { list-style: none; padding: 0; margin: var(--s-7) 0 0; }
+.quotes-small li { border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); padding-top: var(--s-4); }
+.quotes-small p { margin: 0; font-family: var(--font-display); font-size: var(--t-body-lg, 20px); line-height: 1.4; }
+@media (max-width: 767px) { .quotes-small li + li { margin-top: var(--s-4); } }
+
+/* agenda: "abierto ahora", dirección y horarios */
+.abierto { display: flex; align-items: center; gap: 8px; font-weight: 500; margin: 0 0 var(--s-4); }
+.abierto:empty { display: none; }
+.abierto::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2f9e62; }
+.abierto.is-closed::before { background: #b45d4c; }
+.visit-dir { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.2; margin: 0 0 var(--s-4); }
+.hours dd { white-space: nowrap; }
+
+/* formulario de cita: va a WhatsApp, sin servidor */
+.form--cita { background: var(--p-surface); padding: var(--s-6); border-radius: var(--r-md); }
+.form--cita select { width: 100%; min-height: 48px; font: inherit; color: inherit; padding: 0 12px; border-radius: var(--r-sm);
+  border: 1px solid color-mix(in oklab, var(--p-ink) 30%, transparent); background: var(--p-bg); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 639px) { .form--cita { padding: var(--s-5); } #cita .span-6 { margin-top: var(--s-6); } }
+
+/* asistente: se abre desde la sección de preguntas; el panel aparece abajo a la derecha */
+.bot { position: relative; z-index: 30; font-family: var(--font-text); margin-top: var(--s-5); }
+.bot__panel { position: fixed; right: 24px; bottom: 24px; z-index: 1000; font-family: var(--font-text); width: min(370px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 150px));
+  display: flex; flex-direction: column; background: var(--p-bg); color: var(--p-ink); border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent);
+  border-radius: 14px; box-shadow: 0 28px 64px -24px #1f303877; overflow: hidden; transform-origin: bottom right; animation: bot-in 200ms cubic-bezier(.2,.8,.2,1); }
+.bot__panel[hidden] { display: none; }
+@keyframes bot-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.bot__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.bot__head p { margin: 0; display: grid; font-size: 15px; } .bot__head strong { font-family: var(--font-display); font-weight: 500; font-size: 18px; }
+.bot__head span { font-size: 13px; color: var(--p-inv-muted); }
+.bot__close { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 26px; cursor: pointer; border-radius: 8px; }
+.bot__log { flex: 1; overflow-y: auto; padding: 16px; display: grid; gap: 10px; align-content: start; overscroll-behavior: contain; }
+.bot__msg { max-width: 88%; padding: 10px 14px; border-radius: 12px; font-size: 15px; line-height: 1.45; white-space: pre-line; }
+.bot__msg--bot { background: var(--p-surface); border-bottom-left-radius: 3px; }
+.bot__msg--me { justify-self: end; background: var(--p-accent); color: var(--p-accent-ink); border-bottom-right-radius: 3px; }
+.bot__msg a { color: inherit; font-weight: 600; }
+.bot__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.bot__chips button { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid color-mix(in oklab, var(--p-accent) 45%, transparent);
+  background: transparent; color: var(--p-ink); font: 500 14px var(--font-text); cursor: pointer; }
+.bot__chips button:hover { background: color-mix(in oklab, var(--p-accent) 10%, transparent); }
+.bot__form { display: flex; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid color-mix(in oklab, var(--p-ink) 10%, transparent); }
+.bot__form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; font: 16px var(--font-text); color: inherit; background: #fff;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 20%, transparent); border-radius: 10px; }
+.bot__send { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--p-accent); color: var(--p-accent-ink); font-size: 18px; cursor: pointer; }
+@media (max-width: 639px) {
+  .bot__panel { right: 12px; left: 12px; bottom: 12px; width: auto; }
+  .bot__open { padding: 0 16px 0 12px; }
+  .bot__chips { flex-wrap: nowrap; overflow-x: auto; }
+  .bot__chips button { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bot__panel { animation: none; }  }
+@media print { .bot { display: none !important; } }
+
+.form__note { color: var(--p-ink); }
+
+/* columnas con foto que llega al pie de la sección */
+.faq-aside, .cita-info { display: flex; flex-direction: column; align-self: stretch; }
+.frame--faq, .frame--cita { flex: 1 1 auto; height: auto; min-height: 200px; }
+.frame--cita { margin-top: var(--s-6); }
+@media (min-width: 640px) and (max-width: 767px) { .frame--faq, .frame--cita { flex: none; aspect-ratio: 4 / 3; min-height: 0; } }
+/* celular: preguntas y agenda ocupan dos pantallas; su foto crece y toma el espacio que sobra */
+@media (max-width: 639px) {
+  #preguntas .grid.fill, #cita .grid.fill { display: flex !important; flex-direction: column; flex: 1 1 auto !important; }
+  .faq-aside, .cita-info { flex: 1 1 auto; }
+  .frame--faq, .frame--cita { flex: 1 1 auto; min-height: 260px; margin-top: var(--s-6); }
+  #cita .span-6 { margin-top: var(--s-6); }
+}
+.stat-ic { margin-top: var(--s-5); }
+.frame--cita { min-height: 0; }
+.faq--compacta .faq__item { padding-block: var(--s-3); }
+.legal-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); align-items: center; }
+@media (max-width: 639px) { .legal-links { flex-direction: column; align-items: flex-start; } .legal-links a { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (max-width: 359px) { .nav__logo .nombre { display: none; } }
+/* formulario en dos columnas en escritorio: nombre y teléfono, día y hora */
+@media (min-width: 768px) {
+  .form--cita { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-4); align-content: start; }
+  .form--cita > .field--full, .form--cita > .btn-row, .form--cita > p, .form--cita > .hp { grid-column: 1 / -1; }
+}
+
+/* la reseña principal grande, para que la sección se lea como cita y no quede hueca */
+#opiniones .quote blockquote { font-size: clamp(26px, 1.4vw + 18px, 40px); line-height: 1.3; }
+@media (min-width: 1024px) { #opiniones .grid.fill { align-content: center; } }
+/* celular: la calificación en una fila (ícono, número y línea) para que no quede un hueco a su lado */
+@media (max-width: 767px) {
+  #opiniones .stat-aside { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: var(--s-3); }
+  #opiniones .stat-aside > * { margin: 0; }
+  #opiniones .stat-ic { order: -1; }
+}
+/* nombre corto en celular */
+.nombre-m { display: none; }
+@media (max-width: 639px) { .nombre-d { display: none; } .nombre-m { display: inline; } }
+/* filas con detalle y pasos numerados */
+.rows--det .rows__name, .pasos .rows__name { display: grid; gap: 2px; }
+.rows--det small, .pasos small { font-family: var(--font-text); font-size: 15px; color: var(--p-muted); font-weight: 400; }
+.paso-n { font-family: var(--font-display); font-weight: 500; color: var(--p-accent); margin-bottom: 4px; }
+/* reseñas en columnas */
+.resenas-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-5); }
+.calif { display: flex; align-items: center; gap: 12px; margin: 0; }
+.calif .t-stat { font-size: clamp(40px, 3vw + 20px, 64px); line-height: 1; }
+.resena { margin: 0; border-top: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent); padding-top: var(--s-5); align-self: start; }
+.resena blockquote { margin: 0 0 var(--s-4); font-family: var(--font-display); font-size: clamp(22px, 1vw + 16px, 30px); line-height: 1.3; }
+.resena figcaption { font-size: 14px; color: var(--p-muted); }
+.resenas { align-content: center; }
+@media (max-width: 767px) { .resena + .resena { margin-top: var(--s-5); } }
+/* galería de tres fotos */
+.galeria .frame { aspect-ratio: 4 / 5; height: auto; }
+@media (max-width: 639px) { .galeria .frame { aspect-ratio: 4 / 3; } .galeria .frame + .frame { margin-top: var(--s-4); } }
+/* ventana de foto del hero centrado */
+.hero__window--foto { overflow: hidden; border-radius: var(--r-lg, 16px); }
+.hero__window--foto img { width: 100%; height: 100%; object-fit: cover; }
+/* el momento de reseña: más grande para que llene su pantalla */
+.statement .mo-wh__text { font-size: clamp(32px, 2.8vw + 14px, 64px); line-height: 1.14; max-width: 22ch; }
+.calif .t-stat { font-size: var(--t-h2); }
+.resena { align-self: stretch; }
+/* canales de contacto con íconos reales */
+.canales { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-5); }
+.canales li { display: flex; gap: var(--s-4); align-items: flex-start; }
+.canales span { display: grid; gap: 2px; color: var(--p-muted); font-size: 15px; }
+.canales strong { color: var(--p-ink); font-weight: 600; font-size: 17px; }
+/* celular chico: el botón grande del cierre puede ocupar dos líneas */
+@media (max-width: 479px) { .closing__cta .btn--xl { white-space: normal; text-align: left; } }
+@media (max-width: 359px) { .nav__logo .nombre, .nav__logo > .mark + * { display: none; } }
+/* celular: la foto de la agenda con alto propio (si no, se encoge a cero) */
+@media (max-width: 639px) { .frame--cita { flex: none !important; aspect-ratio: 4 / 3; min-height: 220px !important; height: auto; } }
+.paso-n { color: var(--p-ink); }
+/* reseñas en columnas: citas grandes para llenar su pantalla */
+.resena blockquote { font-size: clamp(26px, 1.8vw + 14px, 44px); line-height: 1.22; }
+.resenas { align-content: center; padding-block: var(--s-6); }
