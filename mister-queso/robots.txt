@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mauricio0905.github.io/muestras-paginas/mister-queso/sitemap.xml
