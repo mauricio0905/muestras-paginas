@@ -648,6 +648,8 @@ html:not(.mov) .deg-linea i{transform:none}
 .escena .escena-img.fuera{opacity:0}
 .escena[data-tam=chica]:not(.viva) .escena-img{scale:.86}
 .m3-pista{position:absolute;left:50%;bottom:2%;translate:-50% 0;padding:6px 14px;border-radius:999px;background:var(--marca);color:var(--papel);font-size:.875rem;font-weight:600;pointer-events:none;opacity:0;transition:opacity .4s}
+.escena canvas{transition:opacity .25s linear}
+.escena.trae canvas{opacity:.72}
 .escena.viva .m3-pista{opacity:1}
 .escena.tocada .m3-pista{opacity:0}
 .m3-ctrl{display:flex;justify-content:center;gap:10px;margin-top:4px}
@@ -749,7 +751,8 @@ html:not(.mov) .deg-linea i{transform:none}
 [data-lugar=ocupada] .mesa-n{display:none}
 [data-lugar=ocupada] .tablon{fill:#5a4a42}
 [data-lugar=ocupada] .cojin{fill:#6d5b52}
-[data-lugar=nocabe]{opacity:.46;filter:saturate(.4)}
+/* se atenúa el dibujo, no el número: así se sigue leyendo (contraste 4.5:1) */
+[data-lugar=nocabe] svg{opacity:.42;filter:saturate(.4)}
 [data-lugar=ocupada],[data-lugar=nocabe]{cursor:not-allowed}
 [data-lugar=tuya] .tablon{fill:var(--sol)}
 [data-lugar=tuya] .veta{opacity:.16}

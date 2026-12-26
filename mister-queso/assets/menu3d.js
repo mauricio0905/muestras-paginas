@@ -10,29 +10,42 @@
     var c = navigator.connection; if (c && c.saveData) return false;
     try { var g = d.createElement('canvas').getContext('webgl2'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; }
   }
-  var hay = puede(), prom = null;
+  var dm = $('#datos-menu3d'), REAL = dm && JSON.parse(dm.textContent).real || null, hay = puede(), prom = null;
   function escena() { return prom || (prom = import(modulo)); }
-  function alVer(el, margen, f) { var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { io.disconnect(); f(); } }, { rootMargin: margen }); io.observe(el); }
   function trasCargar(f) { var g = function () { (window.requestIdleCallback || function (h) { setTimeout(h, 200); })(f, { timeout: 1500 }); }; d.readyState === 'complete' ? g() : addEventListener('load', g); }
   function respaldo(caja) { caja.classList.remove('viva'); caja.classList.add('sin3d'); }
+
+  function dosCuadros(f) { requestAnimationFrame(function () { requestAnimationFrame(f); }); }
+  /* una sola pizza en memoria: cada visor se crea al acercarse y se libera cuando queda lejos o cuando entra el otro; mientras, se ve su imagen */
+  var visores = [];
+  function turno(caja, margen, crea) {
+    var v = { cerca: false, activo: false, n: 0, suelta: null, area: 0 }; visores.push(v);
+    v.apaga = function () { if (!v.activo) return; v.activo = false; v.n++; caja.classList.remove('viva'); if (v.suelta) { var f = v.suelta, c = $('canvas', caja), l = c.cloneNode(); v.suelta = null; f(); l.removeAttribute('data-cuadros'); c.replaceWith(l); } };
+    v.prende = function () { if (v.activo) return; v.activo = true; var n = ++v.n; Promise.resolve(crea(function () { return n === v.n; })).then(function (f) { if (!f) return; if (n === v.n) v.suelta = f; else f(); }); };
+    new IntersectionObserver(function (e) { e = e[e.length - 1]; v.area = e.isIntersecting ? e.intersectionRect.height : 0; v.cerca = e.isIntersecting; reparte(); }, { rootMargin: margen, threshold: [0, .15, .3, .45, .6, .8, 1] }).observe(caja);
+    return v;
+  }
+  function reparte() { var g = visores.filter(function (v) { return v.cerca; }).sort(function (a, b) { return b.area - a.area; })[0]; if (!g) return; visores.forEach(function (v) { if (v !== g) v.apaga(); }); g.prende(); }
 
   /* ---------- portada: al bajar, la rebanada se levanta y el queso se estira ---------- */
   var pc = $('[data-escena=portada]');
   if (pc) {
     if (!hay || quieto) respaldo(pc);
     else trasCargar(function () {
-      setTimeout(function () { alVer(pc, '0px', function () {
-        escena().then(function (m) {
-          var P = m.POSES.portada, a = m.crear($('canvas', pc), Object.assign({}, P, { alPerder: function () { respaldo(pc); } })), px = 0, base = P.giro;
-          a.pon(JSON.parse(pc.dataset.pizza), null, false);
-          requestAnimationFrame(function () { requestAnimationFrame(function () { pc.classList.add('viva'); }); });
-          function mueve() { var k = Math.min(1, Math.max(0, scrollY / (innerHeight * .75))); a.jala(P.jala + (1 - P.jala) * k); if (!tocada) { a.E.giro += (base + px + k * .35 - a.E.giro) * .16; a.camara(); if (Math.abs(base + px + k * .35 - a.E.giro) > .002 && !pide) { pide = true; requestAnimationFrame(function () { pide = false; mueve(); }); } } }
-          var pide = false, tocada = false; $('canvas', pc).addEventListener('pointerdown', function () { tocada = true; });
-          addEventListener('scroll', function () { if (scrollY < innerHeight * 1.3) mueve(); }, { passive: true });
-          if (matchMedia('(hover: hover) and (pointer: fine)').matches) pc.closest('.portada').addEventListener('pointermove', function (e) { px = (e.clientX / innerWidth - .5) * -.22; mueve(); });
-          mueve();
-        }).catch(function () { respaldo(pc); });
-      }); }, 900);
+      setTimeout(function () {
+        var P = null, a = null, px = 0, base = 0, pide = false, tocada = false, malo = false;
+        function mueve() { if (!a) return; var k = Math.min(1, Math.max(0, scrollY / (innerHeight * .75))); a.jala(P.jala + (1 - P.jala) * k); if (!tocada) { a.E.giro += (base + px + k * .35 - a.E.giro) * .16; a.camara(); if (Math.abs(base + px + k * .35 - a.E.giro) > .002 && !pide) { pide = true; requestAnimationFrame(function () { pide = false; mueve(); }); } } }
+        addEventListener('scroll', function () { if (scrollY < innerHeight * 1.3) mueve(); }, { passive: true });
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) pc.closest('.portada').addEventListener('pointermove', function (e) { px = (e.clientX / innerWidth - .5) * -.22; mueve(); });
+        turno(pc, '0px', function (sigue) {
+          return escena().then(function (m) {
+            if (malo || !sigue()) return null; P = m.POSES.portada; base = P.giro; tocada = false;
+            var c = $('canvas', pc), n = m.crear(c, Object.assign({}, P, { real: REAL, alPerder: function () { malo = true; a = null; respaldo(pc); } })); a = n; c.addEventListener('pointerdown', function () { tocada = true; });
+            n.pon(JSON.parse(pc.dataset.pizza), null, false).then(function () { if (a === n) dosCuadros(function () { if (a === n) pc.classList.add('viva'); }); }, function () { malo = true; respaldo(pc); }); mueve();
+            return function () { a = null; n.suelta(); };
+          }).catch(function () { malo = true; respaldo(pc); });
+        });
+      }, 900);
     });
   }
 
@@ -53,8 +66,9 @@
     $$('option', mitad).forEach(function (o) { o.disabled = o.value === e.a; }); if (mitad.value === e.a) mitad.value = '';
     $$('.escena-img', caja).forEach(function (i) { i.classList.toggle('fuera', i.dataset.de !== e.a); });
     caja.dataset.tam = e.t; caja.dataset.pizza = e.a + (e.b ? '+' + e.b : '');
-    if (api) { if (cambio) { jala(false); api.pon(A.modelo, B ? B.modelo : null); } api.tamano(D.tamanos[e.t].escala); }
+    if (api) { if (cambio) { jala(false); caja.classList.add('trae'); api.pon(A.modelo, B ? B.modelo : null).then(llego, llego); } api.tamano(D.tamanos[e.t].escala); }
   }
+  function llego() { caja.classList.remove('trae'); }
   function jala(v) { jalado = v; bj.setAttribute('aria-pressed', String(v)); bj.textContent = v ? 'Soltar la rebanada' : 'Estirar el queso'; if (api) api.jala(v ? 1 : 0); }
   radios.forEach(function (r) { r.addEventListener('change', function () { pinta(true); var l = r.closest('li'), u = l.parentElement; if (u.scrollWidth > u.clientWidth + 4) u.scrollTo({ left: l.offsetLeft - (u.clientWidth - l.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' }); }); });
   mitad.addEventListener('change', function () { pinta(true); });
@@ -93,11 +107,14 @@
   pinta(false);
 
   if (!hay) { respaldo(caja); return; }
-  trasCargar(function () { alVer(caja, '700px', function () {
-    escena().then(function (m) {
-      api = m.crear($('canvas', caja), Object.assign({}, m.POSES.menu, { quieto: quieto, alPerder: function () { api = null; respaldo(caja); $('.m3-ctrl', M).hidden = true; }, alTocar: function () { caja.classList.add('tocada'); } }));
-      var e = estado(); api.tamano(D.tamanos[e.t].escala); api.E.esc = api.E.escM; api.pon(D.pizzas[e.a].modelo, e.b ? D.pizzas[e.b].modelo : null, false);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { caja.classList.add('viva'); $('.m3-ctrl', M).hidden = false; }); });
-    }).catch(function () { api = null; respaldo(caja); });
+  var roto = false;
+  trasCargar(function () { turno(caja, '250px', function (sigue) {
+    return escena().then(function (m) {
+      if (roto || !sigue()) return null;
+      var n = m.crear($('canvas', caja), Object.assign({}, m.POSES.menu, { real: REAL, quieto: quieto, alPerder: function () { roto = true; api = null; respaldo(caja); $('.m3-ctrl', M).hidden = true; }, alTocar: function () { caja.classList.add('tocada'); } }));
+      api = n; var e = estado(); n.tamano(D.tamanos[e.t].escala); n.E.esc = n.E.escM; if (jalado) n.jala(1);
+      n.pon(D.pizzas[e.a].modelo, e.b ? D.pizzas[e.b].modelo : null, false).then(function () { if (api === n) dosCuadros(function () { if (api === n) { caja.classList.add('viva'); $('.m3-ctrl', M).hidden = false; } }); }, function () { roto = true; api = null; respaldo(caja); });
+      return function () { api = null; n.suelta(); };
+    }).catch(function () { roto = true; api = null; respaldo(caja); });
   }); });
 })();
