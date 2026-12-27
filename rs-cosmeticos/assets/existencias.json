@@ -1,0 +1,46 @@
+{
+ "nota": "SIMULADO. Piezas inventadas para la página de prueba; en la fase 2 las da la base de datos (ver base/existencias.js). 'cambios': a los cuantos segundos de abrir el carrito cambia un producto.",
+ "piezas": {
+  "medicube-capsule": 2,
+  "medicube-serum": 6,
+  "cosrx-snail": 9,
+  "skin1004-centella": 7,
+  "althea-vitc": 5,
+  "celimax-retinal": 8,
+  "centellian-mela": 0,
+  "mixsoon-oil": 11,
+  "biodance": 6,
+  "numbuzin-9": 4,
+  "medicube-ojos": 7,
+  "cosrx-parches": 3,
+  "star-patch": 14,
+  "isdin-gel": 2,
+  "medicube-stick": 5,
+  "purito-sun": 8,
+  "wet-lipoil": 6,
+  "wet-blush": 4,
+  "wet-mascara": 0,
+  "wet-bronzing": 5,
+  "kiko-gloss": 7,
+  "toofaced": 3,
+  "mac-fix": 4,
+  "best-kbeauty": 2,
+  "celimax-noni": 5,
+  "celimax-poros": 6,
+  "rt-brochas": 4,
+  "bc-sugar": 5,
+  "bc-darling": 6
+ },
+ "cambios": [
+  {
+   "a_los": 40,
+   "id": "medicube-serum",
+   "piezas": 0
+  },
+  {
+   "a_los": 110,
+   "id": "medicube-serum",
+   "piezas": 5
+  }
+ ]
+}
