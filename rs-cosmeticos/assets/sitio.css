@@ -981,6 +981,96 @@ html:not(.mov) .deg-linea i{transform:none}
  .sg-qr{margin-inline:auto}
 }
 
+/* ---------- detalle de producto (base/ficha.js): ocupa el lugar de la tienda mientras está abierto ---------- */
+.ficha[hidden],.es-ver[hidden]{display:none}
+.con-ficha main>:not(.ficha){display:none}
+/* al volver, la portada ya no repite su entrada */
+.sin-entrada .p-estante *{animation:none!important}.mov.sin-entrada .p-estante .rp::after{display:none}
+.fichas .es-prod .es-foto,.fichas .es-prod h4{cursor:pointer}
+.es-ver{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:6px;border-top:1px solid var(--piedra);font-size:.9375rem;font-weight:700;color:var(--acento);text-decoration:none}
+.es-ver svg{width:18px;height:18px;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.es-ver:hover svg{transform:translateX(4px)}}
+.ficha{padding:18px 0 clamp(56px,7vw,96px)}
+.fi-volver{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 10px -6px;padding-right:12px;font-weight:700;text-decoration:none}
+.fi-volver svg{width:22px;height:22px}
+.fi{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fi-gal{position:relative;overflow:hidden;border-radius:var(--radio);background:var(--piedra)}
+.fi-pista{display:flex;margin:0;padding:0;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.fi-pista::-webkit-scrollbar{display:none}
+.fi-pista li{flex:0 0 100%;aspect-ratio:1;scroll-snap-align:start;scroll-snap-stop:always;background:center/cover no-repeat}
+.fi-pista img{width:100%;height:100%;object-fit:cover}
+.fi-gal.sin img{filter:grayscale(1);opacity:.7}
+.fi-n{position:absolute;right:14px;bottom:14px;padding:4px 13px;border-radius:99px;background:var(--tinta);color:var(--fondo);font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
+.fi-gal button{position:absolute;top:calc(50% - 24px);display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--papel);color:var(--tinta);transition:opacity .2s}
+.fi-gal button svg{width:22px;height:22px}.fi-gal button:disabled{opacity:0;pointer-events:none}
+[data-fi-ant]{left:14px}[data-fi-sig]{right:14px}
+.fi-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:start}
+.fi-cab .es-marca{align-self:center;font-size:1rem}
+.fi-cab h1{grid-column:1;font:800 clamp(1.5rem,2.5vw,2.125rem)/1.18 var(--letra);letter-spacing:-.01em;margin:0;text-wrap:pretty}
+.fi-cab h1:focus{outline:0}
+.fi-cab .es-guarda{position:static;grid-column:2;grid-row:1/span 2;width:48px;height:48px}
+.fi-eti{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:99px;background:var(--marca);color:var(--fondo);font-size:.8125rem;font-weight:700}.fi-eti:empty{display:none}
+.fi-det{margin-top:8px;color:var(--suave);font-size:1.0625rem;line-height:1.45}
+.fi-tonos{margin-top:18px}.fi-tonos[hidden]{display:none}
+.fi-tonos p b{font-weight:800}
+.fi-tonos div{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.fi-tonos button{width:68px;height:68px;padding:0;overflow:hidden;border:2px solid var(--piedra);border-radius:14px;background:var(--papel);color:var(--tinta);font-weight:700}
+.fi-tonos button.solo{width:auto;height:48px;padding:0 18px}
+.fi-tonos button[aria-pressed=true]{border-color:var(--marca);box-shadow:0 0 0 2px var(--marca)}
+.fi-tonos img{width:100%;height:100%;object-fit:cover}
+.fi .car-hay{margin-top:16px}
+.fi-compra{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px;padding:12px 0;background:var(--fondo)}
+.fi-compra .precio{font-size:1.875rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.fi-compra .mas{width:auto;height:52px;grid-auto-flow:column;gap:8px;padding:0 24px 0 18px;border-radius:99px;background:var(--marca);color:var(--fondo)}
+.fi-compra .mas-t{font-size:1.0625rem;font-weight:800}
+.fi-compra .con button{width:52px;height:52px;padding:0}.fi-compra .con .mas-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fi-compra .cant-n{min-width:32px;font-size:1.125rem}
+.ficha .cant[hidden],.fi-compra .btn[hidden]{display:none}
+.fi-mas{margin-top:20px;padding-top:20px;border-top:1px solid var(--piedra)}.fi-mas[hidden]{display:none}
+.fi-mas h2,.fi-lleva h2{font:800 1.125rem/1.3 var(--letra);letter-spacing:0;margin-bottom:8px}
+.fi-mas ul,.fi-lleva ul{margin:0;padding:0;list-style:none}
+.fi-mas li,.fi-lleva li{line-height:1.5}.fi-mas li+li{margin-top:8px}
+.fi-lleva{margin-top:20px;padding:18px 20px 20px;border-radius:var(--radio);background:var(--papel)}
+.fi-lleva .btn{margin-top:14px}
+.fi-sim{margin-top:clamp(44px,6vw,80px)}
+.fi-sim>h2{font-size:clamp(1.625rem,3vw,2.375rem);margin-bottom:22px}
+.fi-rej{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(12px,1.6vw,22px);margin:0;padding:0;list-style:none}
+.fi-s{position:relative;display:flex;flex-direction:column}
+.fi-s a{display:block;text-decoration:none}
+.fi-sf{aspect-ratio:1;margin-bottom:10px;overflow:hidden;border-radius:16px;background:var(--piedra)}
+.fi-sf img{width:100%;height:100%;object-fit:cover}
+.fi-s a b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1rem;font-weight:750;line-height:1.3}
+.fi-s .es-marca{display:block}
+.fi-s .precio{margin-top:5px;font-size:1.1875rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.fi-s .cant{position:absolute;right:8px;top:0;margin-top:calc(100% - 52px);padding:0;gap:0;border-radius:99px;background:var(--papel);box-shadow:0 6px 16px -8px rgb(80 20 50/.6)}
+.fi-s .cant button{border-color:transparent}
+.fi-s.sin .fi-sf img{filter:grayscale(1);opacity:.6}
+.mov-n{position:absolute;margin:-30px 0 0 30px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--marca);color:var(--fondo);font-size:.75rem;font-weight:800;line-height:20px;text-align:center}.mov-n[hidden]{display:none}
+.car-luz a,.ag-aviso a{color:inherit;font-weight:700}
+
+/* ---------- página aparte (tratamiento.html) y aviso de privacidad ---------- */
+.pg-volver{padding-top:18px}
+.pg h1{font-size:clamp(2.25rem,4.1vw,3.75rem);line-height:1.06}
+.texto-legal ul.puntos{margin:10px 0 14px;padding-left:22px;list-style:disc}.texto-legal .puntos li{margin-top:6px}
+.texto-legal .pref .enlace{min-height:44px}
+.texto-legal mark{padding:1px 6px;border-radius:6px;background:var(--sol);color:var(--tinta);font-weight:700}
+@media (max-width:1180px){.fi-rej{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){
+ .ficha{padding-top:4px}
+ .fi{grid-template-columns:minmax(0,1fr);gap:18px}
+ .fi-gal{margin-inline:calc(-1*clamp(20px,4vw,48px));border-radius:0}
+ .fi-pista li{aspect-ratio:auto;height:min(100vw,42vh);height:min(100vw,42svh)}
+ .fi-gal button{display:none}
+ .fi-rej{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px){
+ .fi-rej{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .es-ver{grid-column:1/-1;margin-top:0;border-top:0}
+ /* precio y botón siempre a la mano: se pegan sobre la barra de abajo y se quedan en su lugar al llegar a él */
+ .fi-compra{position:sticky;bottom:calc(67px + env(safe-area-inset-bottom));z-index:10;margin-inline:-20px;padding:10px 20px;border-top:1px solid var(--piedra)}
+ .con-ficha .bot{bottom:calc(158px + env(safe-area-inset-bottom))}
+}
+
 /* ===== RS Cosméticos: su propia tienda. Muro durazno, repisa de mármol, oro y rosa chicle ===== */
 h1,h2{letter-spacing:-.005em}
 h1{font-size:clamp(3rem,5.3vw,5.2rem);line-height:1.02}
@@ -1010,5 +1100,6 @@ body{font-weight:500}
 .s-sigue :focus-visible{outline-color:var(--sol)}
 .pie{padding-top:clamp(48px,6vw,72px)}
 @media (max-width:700px){h1{font-size:clamp(2.45rem,11.4vw,3.1rem)}.p-estante h1{margin-bottom:12px}.p-estante .entrada{font-size:1.0938rem}.p-estante .botones{margin-top:18px}.logo-propio svg{height:34px}}
+.pg .s-tratamientos{padding-top:clamp(40px,5vw,72px)!important}
 
-.foto-interior{object-position:50% 17%}.foto-aparador{object-position:30% 40%}.foto-r-medicube{object-position:50% 40%}.foto-r-isdin{object-position:55% 60%}.foto-r-mano{object-position:40% 60%}.foto-r-plantas{object-position:70% 60%}
+.foto-r-medicube{object-position:50% 40%}.foto-r-isdin{object-position:55% 60%}.foto-r-mano{object-position:40% 60%}.foto-r-plantas{object-position:70% 60%}.foto-d3-medicube-capsule{object-position:50% 66%}.foto-d3-medicube-serum{object-position:50% 100%}.foto-d3-cosrx-snail{object-position:50% 0%}.foto-d3-skin1004-centella{object-position:50% 100%}.foto-d3-althea-vitc{object-position:50% 45%}.foto-d3-celimax-retinal{object-position:50% 100%}.foto-d3-centellian-mela{object-position:50% 100%}.foto-d3-mixsoon-oil{object-position:50% 0%}.foto-d3-biodance{object-position:50% 0%}.foto-d3-numbuzin-9{object-position:50% 100%}.foto-d3-medicube-ojos{object-position:50% 0%}.foto-d3-cosrx-parches{object-position:50% 100%}.foto-d3-star-patch{object-position:50% 0%}.foto-d3-isdin-gel{object-position:50% 50%}.foto-d3-medicube-stick{object-position:50% 100%}.foto-d3-purito-sun{object-position:50% 100%}.foto-d3-wet-lipoil{object-position:50% 50%}.foto-d3-wet-blush{object-position:50% 50%}.foto-d3-wet-mascara{object-position:50% 50%}.foto-d3-wet-bronzing{object-position:50% 50%}.foto-d3-kiko-gloss{object-position:50% 50%}.foto-d3-toofaced{object-position:50% 50%}.foto-d3-mac-fix{object-position:50% 50%}.foto-d3-best-kbeauty{object-position:50% 100%}.foto-d3-celimax-noni{object-position:50% 100%}.foto-d3-celimax-poros{object-position:50% 100%}.foto-d3-rt-brochas{object-position:50% 50%}.foto-d3-bc-sugar{object-position:50% 50%}.foto-d3-bc-darling{object-position:50% 50%}

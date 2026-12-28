@@ -24,6 +24,7 @@
   function estado(H) {   /* H: horario de otra sucursal; sin él, el del negocio */
     var tramos = function (f) { return D.cerrado[f.slice(5)] ? [] : (H || D.horario)[DIAS[diaSem(f)]]; };
     var n = ahora(), hoy = tramos(n.fecha), fiesta = D.cerrado[n.fecha.slice(5)];
+    if (hoy.length === 1 && hoy[0][0] === '00:00' && hoy[0][1] === '24:00') return { abierto: true, texto: 'Abierto las 24 horas' };
     for (var i = 0; i < hoy.length; i++) if (n.min >= min(hoy[i][0]) && n.min < min(hoy[i][1])) return { abierto: true, texto: 'Abierto ahora, hasta las ' + h12(hoy[i][1]) };
     for (var k = 0; k < 15; k++) {
       var f = masDias(n.fecha, k), t = tramos(f);
@@ -168,7 +169,10 @@
       m.append(i); var p = $('.mapa-pie', m); if (p) p.hidden = true;
     });
   }
-  var CC = window.CookieConsent;
+  function quitaMapa() {   /* retiró el permiso: el mapa de Google se va y regresa el dibujado */
+    $$('[data-mapa] iframe').forEach(function (i) { var p = $('.mapa-pie', i.parentElement); i.remove(); if (p) p.hidden = false; });
+  }
+  var CC = window.CookieConsent, discreto = D.cookies === 'discreto';   /* discreto: sin ventana al entrar; lo opcional solo carga si lo piden y se cambia desde el pie */
   function ponAnalitica() {
     if (!D.analitica || $('#ga')) return;
     var s = document.createElement('script'); s.id = 'ga'; s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(D.analitica); document.head.append(s);
@@ -176,11 +180,12 @@
   }
   if (CC) {
     var cat = { necessary: { enabled: true, readOnly: true }, mapa: {} };
-    var sec = [{ title: 'Necesarias', description: 'Recuerdan tu decisión sobre las cookies. Siempre están activas.', linkedCategory: 'necessary' },
+    var sec = [{ title: 'Necesarias', description: discreto ? 'Solo cc_cookie, que recuerda lo que eliges aquí. Tu carrito no usa cookies: se queda en este aparato.' : 'Recuerdan tu decisión sobre las cookies. Siempre están activas.', linkedCategory: 'necessary' },
                { title: 'Mapa de Google', description: 'Muestra el mapa interactivo. Google puede poner sus propias cookies.', linkedCategory: 'mapa' }];
     if (D.analitica) { cat.analitica = { autoClear: { cookies: [{ name: /^_ga/ }] } }; sec.push({ title: 'Estadísticas', description: 'Nos dicen cuántas personas visitan la página. No te identifican.', linkedCategory: 'analitica' }); }
-    var aplica = function () { if (CC.acceptedCategory('mapa')) ponMapa(); if (CC.acceptedCategory('analitica')) ponAnalitica(); };
+    var aplica = function () { if (CC.acceptedCategory('mapa')) ponMapa(); else quitaMapa(); if (CC.acceptedCategory('analitica')) ponAnalitica(); };
     CC.run({
+      autoShow: !discreto, hideFromBots: !discreto,
       guiOptions: { consentModal: { layout: 'box inline', position: 'bottom left', equalWeightButtons: true }, preferencesModal: { layout: 'box', equalWeightButtons: true } },
       categories: cat, onConsent: aplica, onChange: aplica,
       language: { default: 'es', translations: { es: {

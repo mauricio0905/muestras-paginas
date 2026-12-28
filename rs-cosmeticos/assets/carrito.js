@@ -107,7 +107,16 @@
       p.li.classList.toggle('sin', e === 'no'); h.textContent = e === 'no' ? 'Agotado por ahora' : e === 'pocas' ? 'Pocas piezas' : ''; h.className = 'es-hay ' + e;
       g.hidden = false; g.setAttribute('aria-pressed', g1);
     });
+    var mn = $('.mov-n'); if (mn) { mn.textContent = G.length; mn.hidden = !G.length; }
+    d.dispatchEvent(new Event('carrito:pinta'));
   }
+
+  /* lo que usa el detalle de producto (ficha.js) */
+  window.Carrito = {
+    negocio: D.nombre, tono: tonoDe, estado: estado, revisa: revisa,
+    cuantos: function (id) { var x = busca(C, id, tonoDe(id)); return x ? x.n : 0; }, guardado: function (id) { return !!busca(G, id, tonoDe(id)); },
+    dice: function (id) { return insignia(id).textContent; }, pideAviso: function (id) { return pideAviso(P[id]); }, wa: function (t) { return 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(t); }
+  };
 
   /* ---------- existencias ---------- */
   function ajusta() {   /* si quedan menos piezas de las que pidió, baja la cantidad y lo dice */
@@ -143,7 +152,12 @@
   $$('input[name=modo]', hoja).forEach(function (r) { r.addEventListener('change', pinta); });
   d.addEventListener('click', function (e) {
     if (e.target.closest('[data-abre-carrito],[data-movil-carrito]')) return abre(e);
-    var b = e.target.closest('[data-prod] .cant button'), g = e.target.closest('[data-guarda]');
+    if (e.target.closest('[data-abre-guardados]')) {   /* abre el panel ya en lo guardado */
+      abre(e); var s = $('[data-car-g]', hoja), cu = $('.car-cuerpo', hoja);
+      if (G.length) cu.scrollTop += s.getBoundingClientRect().top - cu.getBoundingClientRect().top; else di('Aún no guardas nada. Toca el marcador de un producto y lo encuentras aquí.');
+      return;
+    }
+    var b = e.target.closest('[data-prod] .cant button,[data-ficha] .cant button'), g = e.target.closest('[data-guarda]');
     if (b) { var id = b.parentElement.dataset.plato; cambia(id, tonoDe(id), b.classList.contains('mas') ? 1 : -1); }
     if (g) { var i = g.dataset.guarda, t = tonoDe(i), x = busca(G, i, t); if (x) G.splice(G.indexOf(x), 1); else { G.push({ id: i, t: t, n: 1 }); late(); } di(x ? 'Quitado de guardados' : 'Guardado para después'); todo(); }
   });
