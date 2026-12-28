@@ -10,13 +10,13 @@
    La llave de la base de datos NUNCA va aquí: este archivo lo puede leer cualquiera. El servidor revisa otra vez al confirmar. */
 (function () {
   'use strict';
-  var inicio = 0;
+  var inicio = 0, archivo = new URL('existencias.json', document.currentScript.src).href;   /* sirve también desde /tratamiento/ */
   document.addEventListener('carrito:abre', function () { inicio = inicio || performance.now(); });
   window.Existencias = {
     cada: 15000,   /* cada cuánto se vuelve a consultar con el carrito abierto, en milisegundos */
     pocas: 3,      /* de aquí para abajo dice "Pocas piezas" */
     consulta: function (ids) {
-      return fetch('assets/existencias.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (J) {
+      return fetch(archivo, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (J) {
         var seg = inicio ? (performance.now() - inicio) / 1000 : -1, hay = {};
         (J.cambios || []).forEach(function (c) { if (seg >= c.a_los) J.piezas[c.id] = c.piezas; });
         ids.forEach(function (id) { if (id in J.piezas) hay[id] = { piezas: J.piezas[id], llega: (J.llega || {})[id] || '' }; });

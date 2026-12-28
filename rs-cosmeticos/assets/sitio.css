@@ -776,6 +776,68 @@ html:not(.mov) .deg-linea i{transform:none}
 .es-pie .cant[hidden],.es-agotado[hidden]{display:none}
 .es-agotado{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;background:rgba(0,0,0,.06);background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;opacity:.75;font-weight:700;letter-spacing:.02em;cursor:default;user-select:none}
 
+/* ---------- buscador (base/buscar.js): botón de la barra, campo del catálogo y panel ---------- */
+.lupa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-width:48px;min-height:48px;padding:0 16px 0 12px;border:0;border-radius:99px;background:var(--piedra);color:var(--tinta);font-weight:800;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.lupa-btn:active{transform:scale(.96)}
+.lupa-btn .ico{width:25px;height:25px}
+.lupa-btn[hidden],.es-busca-btn[hidden],.bq [hidden]{display:none!important}
+.lupa-btn+.carro-btn{margin-left:-16px}
+.es-busca-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin-bottom:10px;padding:8px 16px;border:1.5px solid var(--piedra);border-radius:99px;background:var(--papel);color:var(--suave);font-size:1.0625rem;text-align:left}
+.con-busca{overflow:hidden}
+.bq{position:fixed;inset:0;width:min(760px,calc(100vw - 48px));max-width:none;height:min(820px,88vh);max-height:none;margin:6vh auto auto;padding:0;border:0;border-radius:26px;overflow:hidden;background:var(--papel);color:var(--tinta);box-shadow:0 40px 90px -30px rgb(80 20 50/.6)}
+.bq::backdrop{background:rgb(47 37 48/.55)}
+.bq-in{display:flex;flex-direction:column;height:100%}
+.bq-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 10px 24px}
+.bq-top h2{font-size:1.75rem;line-height:1.1}
+.bq-cierra{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:48px;padding:0 12px 0 18px;border:0;border-radius:99px;background:var(--piedra);color:var(--tinta);font-size:1.0625rem;font-weight:800}
+.bq-campo{position:relative;padding:0 24px 16px;border-bottom:1px solid var(--piedra)}
+.bq-campo .ico{position:absolute;left:42px;top:18px;width:25px;height:25px;color:var(--marca);pointer-events:none}
+.bq-campo input{width:100%;min-height:60px;padding:8px 96px 8px 56px;border:2px solid var(--marca);border-radius:18px;background:var(--papel);color:var(--tinta);font-size:1.25rem;font-weight:650;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+.bq-campo input:focus-visible{outline-offset:0;border-radius:18px}
+.bq-campo input:placeholder-shown{padding-right:12px}
+.bq-campo input::placeholder{color:var(--suave);opacity:1;font-weight:500}
+.bq-campo input::-webkit-search-cancel-button{display:none}
+.bq-campo button{position:absolute;right:30px;top:7px;min-height:46px;padding:0 14px;border:0;background:none;color:var(--acento);font-size:1.0625rem;font-weight:800;text-decoration:underline;text-underline-offset:.2em}
+.bq-cuerpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 24px calc(28px + env(safe-area-inset-bottom))}
+.bq-n{padding:16px 0 6px;font-size:1.125rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere}.bq-n:empty{display:none}.bq-n:focus{outline:0}
+.bq-cuerpo>.btn{margin-top:12px;font-size:1.125rem}
+.bq h3{margin:20px 0 10px;font:800 1.1875rem/1.3 var(--letra);letter-spacing:0}
+.bq ul{margin:0;padding:0;list-style:none}
+.bq-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bq-cats li:last-child:nth-child(odd){grid-column:1/-1}
+.bq-cats button{width:100%;height:100%;min-height:60px;padding:10px 14px;border:0;border-radius:16px;background:var(--piedra);color:var(--tinta);font-size:1.0625rem;font-weight:800;line-height:1.2}
+.bq-r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;min-height:100px;padding:12px 0;border-bottom:1px solid var(--piedra);text-decoration:none}
+.bq-r img{width:76px;height:76px;object-fit:cover;border-radius:14px;background:var(--piedra)}
+.bq-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.bq-m,.bq-t b{grid-column:1/-1}
+.bq-m{color:var(--marca);font-size:.9375rem;font-weight:700;line-height:1.3}
+.bq-t b{font-size:1.125rem;font-weight:800;line-height:1.25}
+.bq-p{font-size:1.1875rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bq-p small{margin-left:8px;color:var(--suave);font-size:.8125rem;font-weight:600}
+.bq-no{padding:3px 12px;border-radius:99px;background:var(--tinta);color:var(--papel);font-size:.9375rem;font-weight:800}
+.bq-r.sin img{filter:grayscale(1);opacity:.6}
+@media (hover:hover){.lupa-btn:hover,.bq-cierra:hover,.bq-cats button:hover{background:color-mix(in oklab,var(--piedra) 88%,var(--marca))}.bq-r:hover b{text-decoration:underline;text-underline-offset:.2em}}
+@media (prefers-reduced-motion:no-preference){.bq[open]{animation:bq-entra .26s cubic-bezier(.23,1,.32,1)}.bq[open]::backdrop{animation:car-velo .2s ease-out}}
+@keyframes bq-entra{from{opacity:0;transform:translateY(-14px)}}
+@media (min-width:901px) and (max-width:1180px){.barra .ancho{gap:16px}.barra .menu ul{gap:14px}.lupa-btn{padding:0}.lupa-btn span{display:none}.lupa-btn+.carro-btn{margin-left:-8px}}
+@media (max-width:900px){
+ .barra .ancho{gap:14px}
+ .lupa-btn:not([hidden]){margin-left:auto}.barra .btn-chico~.lupa-btn{margin-left:0}
+ .barra .lupa-btn:not([hidden])~*{margin-left:0!important}
+}
+@media (max-width:700px){
+ /* celular: palabra debajo del ícono y panel a pantalla completa */
+ .barra .ancho{gap:6px}
+ .barra .lupa-btn:not([hidden]){margin-left:auto}
+ .lupa-btn{flex-direction:column;gap:1px;min-width:56px;min-height:52px;padding:4px 6px;border-radius:16px;font-size:.8125rem;line-height:1.1}
+ .bq{width:100%;height:100vh;height:100dvh;margin:0;border-radius:0}
+ .bq-top{padding:10px 12px 8px 18px}.bq-top h2{font-size:1.375rem}
+ .bq-campo{padding:0 14px 12px}.bq-campo .ico{left:30px}.bq-campo button{right:18px}
+ .bq-campo input{font-size:1.125rem;padding-left:52px}
+ .bq-cuerpo{padding-inline:18px}
+ .bq-cuerpo>.btn{width:100%}
+}
+
 /* ---------- carrito ---------- */
 .carro-btn{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--tinta)}
 .carro-btn[hidden]{display:none}.carro-btn .ico{width:27px;height:27px}
@@ -1101,6 +1163,8 @@ body{font-weight:500}
 .s-sigue :focus-visible{outline-color:var(--sol)}
 .pie{padding-top:clamp(48px,6vw,72px)}
 @media (max-width:700px){h1{font-size:clamp(2.45rem,11.4vw,3.1rem)}.p-estante h1{margin-bottom:12px}.p-estante .entrada{font-size:1.0938rem}.p-estante .botones{margin-top:18px}.logo-propio svg{height:34px}}
+/* con la lupa, el nombre va debajo del logotipo, como en el letrero */
+@media (max-width:430px){.barra .logo-propio{flex-direction:column;align-items:flex-start;gap:3px;padding:0;font-size:.75rem}.barra .logo-propio svg{height:30px}.barra .logo-propio span{padding:0}}
 .pg .s-tratamientos{padding-top:clamp(40px,5vw,72px)!important}
 
 .foto-r-medicube{object-position:50% 40%}.foto-r-isdin{object-position:55% 60%}.foto-r-mano{object-position:40% 60%}.foto-r-plantas{object-position:70% 60%}.foto-d3-medicube-capsule{object-position:50% 66%}.foto-d3-medicube-serum{object-position:50% 100%}.foto-d3-cosrx-snail{object-position:50% 0%}.foto-d3-skin1004-centella{object-position:50% 100%}.foto-d3-althea-vitc{object-position:50% 45%}.foto-d3-celimax-retinal{object-position:50% 100%}.foto-d3-centellian-mela{object-position:50% 100%}.foto-d3-mixsoon-oil{object-position:50% 0%}.foto-d3-biodance{object-position:50% 0%}.foto-d3-numbuzin-9{object-position:50% 100%}.foto-d3-medicube-ojos{object-position:50% 0%}.foto-d3-cosrx-parches{object-position:50% 100%}.foto-d3-star-patch{object-position:50% 0%}.foto-d3-isdin-gel{object-position:50% 50%}.foto-d3-medicube-stick{object-position:50% 100%}.foto-d3-purito-sun{object-position:50% 100%}.foto-d3-wet-lipoil{object-position:50% 50%}.foto-d3-wet-blush{object-position:50% 50%}.foto-d3-wet-mascara{object-position:50% 50%}.foto-d3-wet-bronzing{object-position:50% 50%}.foto-d3-kiko-gloss{object-position:50% 50%}.foto-d3-toofaced{object-position:50% 50%}.foto-d3-mac-fix{object-position:50% 50%}.foto-d3-best-kbeauty{object-position:50% 100%}.foto-d3-celimax-noni{object-position:50% 100%}.foto-d3-celimax-poros{object-position:50% 100%}.foto-d3-rt-brochas{object-position:50% 50%}.foto-d3-bc-sugar{object-position:50% 50%}.foto-d3-bc-darling{object-position:50% 50%}
