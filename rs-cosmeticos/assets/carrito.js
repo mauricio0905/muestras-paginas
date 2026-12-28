@@ -9,7 +9,7 @@
   try { D = JSON.parse(d.getElementById('datos').textContent); } catch (e) { return; }
   var $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var pesos = function (n) { return '$' + n.toLocaleString('en-US'); }, CLAVE = 'carrito-' + hoja.dataset.carrito, EX = window.Existencias, envio = +hoja.dataset.envio;
-  var P = {}, C = [], G = [], hay = {}, reloj = 0, TOPE = 20;   /* C: carrito; G: guardados. Cada uno es { id, t: tono, n } */
+  var Pd = null, P = {}, C = [], G = [], hay = {}, reloj = 0, TOPE = 20;   /* C: carrito; G: guardados. Cada uno es { id, t: tono, n } */
   $$('[data-plato]').forEach(function (q) {
     var li = q.closest('[data-prod]'), s = $('[data-tono]', li);
     P[q.dataset.plato] = { id: q.dataset.plato, nombre: q.dataset.nombre, precio: +q.dataset.precio, q: q, li: li, sel: s, tonos: s ? $$('option', s).map(function (o) { return o.value; }) : [], foto: $('.es-foto img', li).getAttribute('src') };
@@ -93,10 +93,13 @@
     var sirve = C.filter(function (x) { return estado(x.id) !== 'no'; }), piezas = sirve.reduce(function (s, x) { return s + x.n; }, 0), sub = sirve.reduce(function (s, x) { return s + x.n * P[x.id].precio; }, 0);
     var casa = $('input[name=modo]:checked', hoja).value === 'domicilio', total = sub + (casa && sub ? envio : 0), b = $('[data-car-wa]', hoja);
     $('[data-car-total]', hoja).textContent = pesos(total); $('[data-car-envio]', hoja).textContent = casa && sub ? 'Incluye ' + pesos(envio) + ' de envío' : '';
+    /* con ticket.js cada pedido lleva folio; "Pd" es lo que se dibuja en la imagen */
+    var folio = sub && window.Ticket ? Ticket.folio(sirve.map(function (x) { return x.id + '|' + x.t + '|' + x.n; }).join() + (casa ? '|casa' : '')) : '', marcado = $('input[name=modo]:checked', hoja);
+    Pd = folio ? { folio: folio, negocio: D.nombre, total: total, entrega: marcado.nextElementSibling.textContent, aviso: (hoja.dataset.aviso || '').replace(/^\((.*)\)$/, '$1').replace(/^./, function (l) { return l.toUpperCase(); }), items: sirve.map(function (x) { var p = P[x.id]; return { id: x.id, t: x.t, n: x.n, nombre: p.nombre, precio: p.precio, foto: p.foto }; }) } : null;
     if (!sub) { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.setAttribute('role', 'link'); }
     else {
       b.removeAttribute('aria-disabled'); b.removeAttribute('role');
-      b.href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(hoja.dataset.saludo + '\n' + sirve.map(function (x) { return '- ' + x.n + ' x ' + P[x.id].nombre + (x.t ? ', tono ' + x.t : '') + ' (' + pesos(x.n * P[x.id].precio) + ')'; }).join('\n') + (casa ? '\nEnvío: ' + pesos(envio) : '') + '\nTotal: ' + pesos(total) + (hoja.dataset.aviso ? ' ' + hoja.dataset.aviso : '') + '\n' + (casa ? 'Es con envío. Mi dirección es: ' : 'Paso por él. Mi nombre es: '));
+      b.href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(hoja.dataset.saludo + '\n' + (folio ? 'Folio: ' + folio + '\n' : '') + sirve.map(function (x) { return '- ' + x.n + ' x ' + P[x.id].nombre + (x.t ? ', tono ' + x.t : '') + ' (' + pesos(x.n * P[x.id].precio) + ')'; }).join('\n') + (casa ? '\nEnvío: ' + pesos(envio) : '') + '\nTotal: ' + pesos(total) + (hoja.dataset.aviso ? ' ' + hoja.dataset.aviso : '') + '\n' + (casa ? 'Es con envío. Mi dirección es: ' : 'Paso por él. Mi nombre es: '));
     }
     $$('.carro-n').forEach(function (n) { n.textContent = piezas; n.hidden = !piezas; });
     $$('[data-abre-carrito]').forEach(function (x) { x.setAttribute('aria-label', 'Abrir carrito, ' + piezas + (piezas === 1 ? ' producto' : ' productos')); });
@@ -115,7 +118,7 @@
 
   /* lo que usa el detalle de producto (ficha.js) */
   window.Carrito = {
-    negocio: D.nombre, tono: tonoDe, estado: estado, revisa: revisa,
+    pedido: function () { return Pd; }, negocio: D.nombre, tono: tonoDe, estado: estado, revisa: revisa,
     cuantos: function (id) { var x = busca(C, id, tonoDe(id)); return x ? x.n : 0; }, guardado: function (id) { return !!busca(G, id, tonoDe(id)); },
     dice: function (id) { return insignia(id).textContent; }, pideAviso: function (id) { return pideAviso(P[id]); }, wa: function (t) { return 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(t); }
   };

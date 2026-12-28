@@ -1,6 +1,6 @@
 # Créditos de fotos: RS Cosméticos
 
-Fotos de la propia tienda (Instagram @rscosmetics25) y del aparador (Mauricio). Falta que la dueña confirme que las autoriza para su página.
+Fotos de la propia tienda (Instagram @rscosmetics25) y del aparador (Mauricio). Falta que la dueña confirme que las autoriza para su página. La foto del analizador facial es provisional (Pexels), hasta tener la de la máquina de la tienda.
 
 | Foto | Autor | Licencia | Fuente | Cambios |
 |---|---|---|---|---|
@@ -39,10 +39,10 @@ Fotos de la propia tienda (Instagram @rscosmetics25) y del aparador (Mauricio). 
 | `i-flores` Repisa con hortensias, mascarillas Biodance y un set de K-Beauty | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhQLxADlsrH/ | Recorte y WebP |
 | `i-espejo` Bálsamos de labios de Too Faced sobre un espejo dorado | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhQrOsDieXH/ | Recorte y WebP |
 | `i-mixsoon` Repisa con aceites limpiadores y bases BB | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhQLxADlsrH/ | Recorte y WebP |
-| `r-medicube` Repisa de la tienda con cajas rosas de Medicube | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhQLxADlsrH/ | Recorte y WebP |
-| `r-isdin` Protector ISDIN y flores sobre el mostrador | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/Dhdk5yboEmy/ | Recorte y WebP |
-| `r-mano` Mano sosteniendo un set rosa de Beauty Creations dentro de la tienda | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhThWf1kueS/ | Recorte y WebP |
-| `r-plantas` Repisa con hortensias y mascarillas Biodance | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhQLxADlsrH/ | Recorte y WebP |
+| `r-set` Set Dashin' Darling de Beauty Creations dentro de la tienda | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhThWf1kueS/ | Recorte y WebP |
+| `r-isdin2` Dos tubos de protector ISDIN con flores en el mostrador | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba |  | Recorte y WebP |
+| `m-productos` Repisas iluminadas con productos de Medicube | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba | https://www.instagram.com/rscosmetics25/p/DhQLxADlsrH/ | Recorte y WebP |
+| `m-dermoanalisis` Analizador facial blanco sobre una mesa | Polina Tankilevitch | [Licencia de Pexels](https://www.pexels.com/license/) | https://www.pexels.com/photo/equipment-in-beauty-salon-3736416/ | Recorte y WebP. PROVISIONAL: cambiar por la foto de la máquina de la tienda |
 | `d2-medicube-capsule` PDRN Pink Collagen Capsule Cream de Medicube, en su repisa | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba |  | Recorte y WebP |
 | `d3-medicube-capsule` La repisa de la tienda donde está PDRN Pink Collagen Capsule Cream de Medicube | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba |  | Recorte y WebP |
 | `d2-medicube-serum` PDRN Pink Peptide Serum de Medicube, en su repisa | RS Cosméticos (@rscosmetics25) | Foto de la propia tienda, tomada de su Instagram para esta prueba |  | Recorte y WebP |

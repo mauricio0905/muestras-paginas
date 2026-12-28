@@ -706,6 +706,23 @@ html:not(.mov) .deg-linea i{transform:none}
 .dm b{font:var(--peso-titulos) 1.5rem/1.15 var(--titulos)}
 .dm span{font-size:.9375rem;line-height:1.35}
 .dm-1{background:var(--piedra)}.dm-2{background:var(--sol)}
+/* tarjeta con foto, precio y botón */
+.dm-foto{display:flex;flex-direction:column;align-items:flex-start;padding:10px 10px 14px}
+.dm-foto img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.dm-foto>b,.dm-foto>span{margin-inline:6px}
+.dos-menus:has(.dm-foto){grid-template-columns:repeat(2,minmax(0,1fr))}
+.dm-foto>b{font-size:clamp(.95rem,4.9vw,1.375rem);text-wrap:balance}
+.dm-foto>:nth-last-child(2){margin-bottom:10px}
+.dm-foto .dm-precio{margin-top:6px;font:var(--peso-titulos) 1.75rem/1.1 var(--titulos)}
+.dm-precio,.ag-precio{color:var(--marca)}
+.ag-precio{margin-left:6px}
+.dm-foto .dm-btn{display:inline-flex;align-items:center;gap:2px;min-height:40px;margin-top:auto;padding:0 6px 0 12px;border-radius:99px;background:var(--marca);color:var(--fondo);font-weight:800;white-space:nowrap}
+.dm-btn svg{flex:none;width:16px;height:16px}
+@media (max-width:360px){.dm-foto .dm-btn{padding:0 11px;font-size:.8125rem}.dm-btn svg{display:none}}
+@media (min-width:901px){.dm-foto img{aspect-ratio:16/9}}
+/* portada.repisas_completas: una sola repisa con dos fotos iguales y sin cortar el producto */
+.est-full .rp-fotos .rp-h{align-items:flex-end}
+.est-full .rp-fotos .rp-foto{flex-grow:1!important;aspect-ratio:1/1.42;max-height:100%}
 .dm:active{transform:scale(.97)}
 @media (hover:hover){.dm:hover{transform:translateY(-3px)}}
 /* entrada: la tienda está a oscuras con el letrero prendido; las luces se encienden repisa por repisa y el título aparece con ellas.
@@ -1009,6 +1026,8 @@ html:not(.mov) .deg-linea i{transform:none}
  .rp-letrero .rp-h{container-type:normal;padding:16px 0 12px}   /* el letrero manda el alto: nunca se corta */
  .rp-fotos .rp-h{flex:none;height:clamp(84px,15svh,200px)}
  .rp-fotos:nth-child(3){display:none}   /* en celular, una sola repisa: el botón de WhatsApp queda a la vista */
+ .est-full .rp-fotos .rp-h{height:auto}
+ .est-full .rp-fotos .rp-foto{aspect-ratio:1;max-height:none}
  .letrero{width:clamp(104px,17svh,150px)}
  .letrero-t{margin-top:8px}.letrero-t span{font-size:.9375rem}.letrero-t small{font-size:.75rem}
  .p-estante .p-cuerpo{min-height:0;padding-block:18px 40px}
@@ -1108,6 +1127,12 @@ html:not(.mov) .deg-linea i{transform:none}
 .fi-s .cant button{border-color:transparent}
 .fi-s.sin .fi-sf img{filter:grayscale(1);opacity:.6}
 .mov-n{position:absolute;margin:-30px 0 0 30px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--marca);color:var(--fondo);font-size:.75rem;font-weight:800;line-height:20px;text-align:center}.mov-n[hidden]{display:none}
+/* ticket con folio (base/ticket.js) */
+.car-ticket{margin-bottom:10px;padding:12px 14px;border-radius:16px;background:var(--sol);font-size:.9375rem;line-height:1.4}
+.car-ticket[hidden],.car-ticket [hidden]{display:none}
+.car-ticket div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.car-pie .car-ticket .btn{flex:1 1 auto;width:auto;margin:0;padding-inline:14px;background:transparent;color:var(--tinta);cursor:pointer}
+.car-ultimo{padding:12px 0 0;color:var(--suave);font-size:.9375rem;font-weight:700}
 .car-luz a,.ag-aviso a{color:inherit;font-weight:700}
 
 /* ---------- página aparte (tratamiento.html) y aviso de privacidad ---------- */
@@ -1167,4 +1192,4 @@ body{font-weight:500}
 @media (max-width:430px){.barra .logo-propio{flex-direction:column;align-items:flex-start;gap:3px;padding:0;font-size:.75rem}.barra .logo-propio svg{height:30px}.barra .logo-propio span{padding:0}}
 .pg .s-tratamientos{padding-top:clamp(40px,5vw,72px)!important}
 
-.foto-r-medicube{object-position:50% 40%}.foto-r-isdin{object-position:55% 60%}.foto-r-mano{object-position:40% 60%}.foto-r-plantas{object-position:70% 60%}.foto-d3-medicube-capsule{object-position:50% 66%}.foto-d3-medicube-serum{object-position:50% 100%}.foto-d3-cosrx-snail{object-position:50% 0%}.foto-d3-skin1004-centella{object-position:50% 100%}.foto-d3-althea-vitc{object-position:50% 45%}.foto-d3-celimax-retinal{object-position:50% 100%}.foto-d3-centellian-mela{object-position:50% 100%}.foto-d3-mixsoon-oil{object-position:50% 0%}.foto-d3-biodance{object-position:50% 0%}.foto-d3-numbuzin-9{object-position:50% 100%}.foto-d3-medicube-ojos{object-position:50% 0%}.foto-d3-cosrx-parches{object-position:50% 100%}.foto-d3-star-patch{object-position:50% 0%}.foto-d3-isdin-gel{object-position:50% 50%}.foto-d3-medicube-stick{object-position:50% 100%}.foto-d3-purito-sun{object-position:50% 100%}.foto-d3-wet-lipoil{object-position:50% 50%}.foto-d3-wet-blush{object-position:50% 50%}.foto-d3-wet-mascara{object-position:50% 50%}.foto-d3-wet-bronzing{object-position:50% 50%}.foto-d3-kiko-gloss{object-position:50% 50%}.foto-d3-toofaced{object-position:50% 50%}.foto-d3-mac-fix{object-position:50% 50%}.foto-d3-best-kbeauty{object-position:50% 100%}.foto-d3-celimax-noni{object-position:50% 100%}.foto-d3-celimax-poros{object-position:50% 100%}.foto-d3-rt-brochas{object-position:50% 50%}.foto-d3-bc-sugar{object-position:50% 50%}.foto-d3-bc-darling{object-position:50% 50%}
+.foto-r-set{object-position:50% 55%}.foto-r-isdin2{object-position:50% 80%}.foto-d3-medicube-capsule{object-position:50% 66%}.foto-d3-medicube-serum{object-position:50% 100%}.foto-d3-cosrx-snail{object-position:50% 0%}.foto-d3-skin1004-centella{object-position:50% 100%}.foto-d3-althea-vitc{object-position:50% 45%}.foto-d3-celimax-retinal{object-position:50% 100%}.foto-d3-centellian-mela{object-position:50% 100%}.foto-d3-mixsoon-oil{object-position:50% 0%}.foto-d3-biodance{object-position:50% 0%}.foto-d3-numbuzin-9{object-position:50% 100%}.foto-d3-medicube-ojos{object-position:50% 0%}.foto-d3-cosrx-parches{object-position:50% 100%}.foto-d3-star-patch{object-position:50% 0%}.foto-d3-isdin-gel{object-position:50% 50%}.foto-d3-medicube-stick{object-position:50% 100%}.foto-d3-purito-sun{object-position:50% 100%}.foto-d3-wet-lipoil{object-position:50% 50%}.foto-d3-wet-blush{object-position:50% 50%}.foto-d3-wet-mascara{object-position:50% 50%}.foto-d3-wet-bronzing{object-position:50% 50%}.foto-d3-kiko-gloss{object-position:50% 50%}.foto-d3-toofaced{object-position:50% 50%}.foto-d3-mac-fix{object-position:50% 50%}.foto-d3-best-kbeauty{object-position:50% 100%}.foto-d3-celimax-noni{object-position:50% 100%}.foto-d3-celimax-poros{object-position:50% 100%}.foto-d3-rt-brochas{object-position:50% 50%}.foto-d3-bc-sugar{object-position:50% 50%}.foto-d3-bc-darling{object-position:50% 50%}
