@@ -773,8 +773,8 @@ html:not(.mov) .deg-linea i{transform:none}
 .tono select{min-height:44px;min-width:0;padding:4px 10px;border:1.5px solid var(--piedra);border-radius:12px;background:var(--papel);color:var(--tinta);font:inherit;font-size:1rem}
 .es-hay{margin-top:6px;font-size:.9375rem;font-weight:750;color:var(--acento)}.es-hay:empty{display:none}
 .es-prod.sin .es-foto img{filter:grayscale(1);opacity:.6}
-.es-pie .cant[hidden],.es-avisa[hidden]{display:none}
-.es-avisa{min-height:44px;padding-inline:16px}
+.es-pie .cant[hidden],.es-agotado[hidden]{display:none}
+.es-agotado{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;opacity:.75;font-weight:700;letter-spacing:.02em;cursor:default;user-select:none}
 
 /* ---------- carrito ---------- */
 .carro-btn{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--tinta)}
@@ -1068,7 +1068,7 @@ html:not(.mov) .deg-linea i{transform:none}
  .es-ver{grid-column:1/-1;margin-top:0;border-top:0}
  /* precio y botón siempre a la mano: se pegan sobre la barra de abajo y se quedan en su lugar al llegar a él */
  .fi-compra{position:sticky;bottom:calc(67px + env(safe-area-inset-bottom));z-index:10;margin-inline:-20px;padding:10px 20px;border-top:1px solid var(--piedra)}
- .con-ficha .bot{bottom:calc(158px + env(safe-area-inset-bottom))}
+ .con-ficha .bot{display:none} /* en la ficha ya está "Preguntar por este producto" y el botón tapaba Agregar */
 }
 
 /* ===== RS Cosméticos: su propia tienda. Muro durazno, repisa de mármol, oro y rosa chicle ===== */

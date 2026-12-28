@@ -75,7 +75,7 @@
       if (x.n >= tope(x)) mas.setAttribute('aria-disabled', 'true');
       q.append(boton('menos', '−', 'Quitar uno de ' + nom, k + '|-', function () { cambia(x.id, x.t, -1); }), el('span', 'cant-n', x.n), mas); a.append(q);
     }
-    if (e === 'no') { var av = el('a', 'car-l fuerte', 'Avísame cuando llegue'); av.href = pideAviso(p); av.target = '_blank'; av.rel = 'noopener noreferrer'; a.append(av); }
+    if (e === 'no') a.append(el('span', 'es-agotado', 'Agotado'));
     if (enCarro) a.append(boton('car-l', 'Guardar para después', 'Guardar para después: ' + nom, k + '|g', function () { mueve(C, G, x.id, x.t); }));
     else if (e !== 'no') a.append(boton('car-l fuerte', 'Mover al carrito', 'Mover al carrito: ' + nom, k + '|m', function () { mueve(G, C, x.id, x.t); ajusta(); todo(); late(); }));
     a.append(boton('car-l', 'Quitar', 'Quitar ' + nom, k + '|x', function () { var l = enCarro ? C : G; l.splice(l.indexOf(x), 1); todo(); }));
@@ -103,7 +103,7 @@
     Object.keys(P).forEach(function (id) {   /* tarjetas del catálogo */
       var p = P[id], t = tonoDe(id), x = busca(C, id, t), n = x ? x.n : 0, e = estado(id), me = $('.menos', p.q), cu = $('.cant-n', p.q), av = $('[data-avisa]', p.li), g = $('[data-guarda]', p.li), h = $('[data-hay]', p.li), g1 = !!busca(G, id, t);
       if (!n && d.activeElement === me) $('.mas', p.q).focus();
-      p.q.classList.toggle('con', n > 0); cu.textContent = n; cu.hidden = me.hidden = !n; p.q.hidden = e === 'no'; av.hidden = e !== 'no'; av.href = pideAviso(p);
+      p.q.classList.toggle('con', n > 0); cu.textContent = n; cu.hidden = me.hidden = !n; p.q.hidden = e === 'no'; av.hidden = e !== 'no';
       p.li.classList.toggle('sin', e === 'no'); h.textContent = e === 'no' ? 'Agotado por ahora' : e === 'pocas' ? 'Pocas piezas' : ''; h.className = 'es-hay ' + e;
       g.hidden = false; g.setAttribute('aria-pressed', g1);
     });

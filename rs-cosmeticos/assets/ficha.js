@@ -96,7 +96,7 @@
     $('[data-guarda]').setAttribute('aria-pressed', C.guardado(actual)); $('[data-fi-tono]').textContent = t;
     $$('[data-fi-rejilla] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === t)); });
     var x = $('[data-fi-hay]'); x.className = 'car-hay ' + e; x.textContent = C.dice(actual);
-    var v = $('[data-fi-avisa]'); v.hidden = e !== 'no'; v.href = C.pideAviso(actual); $('.fi-gal').classList.toggle('sin', e === 'no');
+    var v = $('[data-fi-avisa]'); v.hidden = e !== 'no'; $('.fi-gal').classList.toggle('sin', e === 'no');
   }
   d.addEventListener('carrito:pinta', pinta);
 
