@@ -169,7 +169,7 @@ button{cursor:pointer}
 
 /* ubicación */
 .ubica{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,4.5vw,72px);align-items:stretch}
-.mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:color-mix(in oklab,var(--piedra) 60%,var(--fondo));min-height:420px}
+.mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:var(--piedra);background:color-mix(in oklab,var(--piedra) 60%,var(--fondo));min-height:420px}
 .mapa-svg,.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .m-calle,.m-avenida{fill:none;stroke:var(--papel);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
 .m-avenida{stroke-width:24}
@@ -326,7 +326,7 @@ h1 em,h2 em,.h-cita em{font-style:italic;color:var(--marca)}
 
 /* ---------- barra: transparente arriba; al bajar se vuelve vidrio y se encoge ---------- */
 [data-mov=lujo] .barra{background:transparent;border:0;isolation:isolate}
-[data-mov=lujo] .barra::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in oklab,var(--fondo) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid color-mix(in oklab,var(--tinta) 12%,transparent);opacity:0;transform-origin:50% 0;transition:opacity .5s var(--eo),transform .6s var(--eo)}
+[data-mov=lujo] .barra::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fondo);background:color-mix(in oklab,var(--fondo) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid color-mix(in oklab,var(--tinta) 12%,transparent);opacity:0;transform-origin:50% 0;transition:opacity .5s var(--eo),transform .6s var(--eo)}
 [data-mov=lujo] .barra.baja::before{opacity:1;transform:scaleY(.8)}
 [data-mov=lujo] .barra .ancho{transition:transform .6s var(--eo)}
 [data-mov=lujo] .barra.baja .ancho{transform:translateY(-7.5px)}
@@ -728,7 +728,7 @@ html:not(.mov) .deg-linea i{transform:none}
 .s-servicios .pide{grid-template-columns:minmax(0,1fr) 330px}
 .s-servicios .pide-sola{grid-template-columns:minmax(0,1fr)}
 .pide .carta-cols:has(.es-g){columns:auto}   /* sin columnas: con ellas, cada foto que cargaba reacomodaba todo el catálogo */
-.es-herr{position:sticky;top:60px;z-index:20;margin:0 -10px 26px;padding:12px 10px;background:color-mix(in oklab,var(--fondo) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
+.es-herr{position:sticky;top:60px;z-index:20;margin:0 -10px 26px;padding:12px 10px;background:var(--fondo);background:color-mix(in oklab,var(--fondo) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
 .es-herr .carta-ir{margin-top:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .es-herr .carta-ir::-webkit-scrollbar{display:none}
 .es-herr .carta-ir a{white-space:nowrap;background:var(--papel);border-color:var(--piedra)}
@@ -774,7 +774,7 @@ html:not(.mov) .deg-linea i{transform:none}
 .es-hay{margin-top:6px;font-size:.9375rem;font-weight:750;color:var(--acento)}.es-hay:empty{display:none}
 .es-prod.sin .es-foto img{filter:grayscale(1);opacity:.6}
 .es-pie .cant[hidden],.es-agotado[hidden]{display:none}
-.es-agotado{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;opacity:.75;font-weight:700;letter-spacing:.02em;cursor:default;user-select:none}
+.es-agotado{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;background:rgba(0,0,0,.06);background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;opacity:.75;font-weight:700;letter-spacing:.02em;cursor:default;user-select:none}
 
 /* ---------- carrito ---------- */
 .carro-btn{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--tinta)}
