@@ -1070,7 +1070,7 @@ html:not(.mov) .deg-linea i{transform:none}
  .fi-compra{position:sticky;bottom:calc(67px + env(safe-area-inset-bottom));z-index:10;margin-inline:-20px;padding:10px 20px;border-top:1px solid var(--piedra)}
  .con-ficha .bot{display:none} /* en la ficha ya está "Preguntar por este producto" y el botón tapaba Agregar */
 }
-.car-vacio [data-car-agrega]{background:var(--marca);color:#fff}.car-vacio [data-car-agrega][hidden]{display:none}
+.car-vacio [data-car-agrega]{background:var(--marca);color:#fff;white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;min-height:48px;padding-block:10px;line-height:1.25;text-align:center}.car-vacio [data-car-agrega][hidden]{display:none}
 
 /* ===== RS Cosméticos: su propia tienda. Muro durazno, repisa de mármol, oro y rosa chicle ===== */
 h1,h2{letter-spacing:-.005em}
